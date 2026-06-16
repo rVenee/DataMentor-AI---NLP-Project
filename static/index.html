@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataMentor AI</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <div class="logo-area">
+                <i class="ph-fill ph-brain icon-brain"></i>
+                <h1>DataMentor AI</h1>
+                <span class="badge"><i class="ph ph-cpu"></i> Llama 3 Lokal</span>
+            </div>
+            <div class="status-area">
+                <span class="status-dot"></span> Ready
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <section class="panel input-panel">
+                <p class="panel-subtitle">THE PROBLEM</p>
+                <h2>Input dataset / masalah ML</h2>
+                
+                <div class="tags">
+                    <span class="tag">Klasifikasi</span>
+                    <span class="tag">Regresi</span>
+                    <span class="tag">Clustering</span>
+                    <span class="tag">NLP</span>
+                </div>
+
+                <textarea id="taskInput" placeholder="Deskripsikan dataset atau masalah machine learning kamu di sini...&#10;&#10;Contoh: Saya bersama tim sedang mengerjakan dataset Brugada-HUCA untuk mengklasifikasikan Brugada syndrome vs Normal controls. Datanya memiliki missing values dan saya bingung apakah harus memilih model Random Forest atau XGBoost untuk ini."></textarea>
+                
+                <button id="planBtn" class="primary-btn">
+                    <i class="ph ph-magic-wand"></i> Rancang Solusi
+                </button>
+            </section>
+
+            <section class="panel output-panel">
+                <p class="panel-subtitle">THE SOLUTION</p>
+                <h2>Consultant report</h2>
+                
+                <div class="tabs">
+                    <div class="tab active"><i class="ph ph-chart-bar"></i> Report AI</div>
+                </div>
+
+                <div class="output-content" id="resultsArea">
+                    <div class="empty-state" id="emptyState">
+                        <i class="ph ph-file-text"></i>
+                        <p>Rekomendasi terstruktur dari agent<br>akan muncul di sini</p>
+                    </div>
+                    <div id="markdownOutput" class="markdown-body hidden"></div>
+                </div>
+            </section>
+        </main>
+
+        <section class="workflow-monitor">
+            <div class="workflow-header">
+                <h3><i class="ph ph-activity"></i> LangGraph live workflow monitor</h3>
+                <span class="status-badge" id="workflowStatus">Idle</span>
+            </div>
+            <div class="stepper">
+                <div class="step active" id="step-input">
+                    <div class="step-icon"><i class="ph ph-check"></i></div>
+                    <p>Input</p>
+                </div>
+                <div class="line"></div>
+                <div class="step" id="step-supervisor">
+                    <div class="step-icon"><i class="ph ph-git-branch"></i></div>
+                    <p>Supervisor (Router)</p>
+                </div>
+                <div class="line"></div>
+                <div class="step" id="step-agent">
+                    <div class="step-icon"><i class="ph ph-robot"></i></div>
+                    <p id="agentLabel">AI Agents</p>
+                </div>
+                <div class="line"></div>
+                <div class="step" id="step-report">
+                    <div class="step-icon"><i class="ph ph-file-code"></i></div>
+                    <p>Compiler Report</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>UAS Praktikum NLP 2026 - Teknik Informatika UIR</p>
+            <div class="privacy-badge"><i class="ph ph-shield-check"></i> Privacy First</div>
+        </footer>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
